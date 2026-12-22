@@ -1,16 +1,29 @@
 # BINBOND 1853 — Emerald Edition
 
-A cinematic, responsive product experience with a procedural Three.js watch model and an Express + SQLite backend.
+A cinematic, responsive product experience with a procedural Three.js watch model and an optional Express + SQLite backend.
 
 ## Features
 - Interactive WebGL watch model: orbit, zoom and auto-rotation.
 - Exploded-view mode and front/back camera presets.
 - Procedural metal case, emerald dial, indices, hands, crown and articulated bracelet.
 - Responsive layout and reduced-motion support.
-- Express API with SQLite persistence for contact inquiries.
-- Basic API rate limiting, input validation and health endpoint.
+- Express API with SQLite persistence for contact inquiries when run on a Node.js host.
 
-## Run locally
+## Free static hosting: GitHub Pages
+The repository includes a GitHub Actions workflow at `.github/workflows/pages.yml`.
+
+1. Open **Settings → Pages**.
+2. Under **Build and deployment → Source**, select **GitHub Actions**.
+3. Pushes to `main` automatically publish the static site.
+4. Check the **Actions** tab for the deployment result.
+
+Expected URL: https://valorant-hubb.github.io/murush/
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for details.
+
+**Important:** GitHub Pages serves static files only. It does not run Express, Node.js or SQLite. The 3D frontend can work there, but `POST /api/inquiries` will not save inquiries until a separate backend/form service is configured.
+
+## Run the full application locally
 Requires Node.js 20+.
 
 ```bash
@@ -20,13 +33,10 @@ npm start
 
 Open http://localhost:3000
 
-## API
-- GET /api/health — health check.
-- POST /api/inquiries — JSON body: {"name":"...","email":"...","message":"..."}.
-  Inquiries are stored in data.sqlite (created automatically).
-
-## Deployment
-This is a full-stack Node.js application. GitHub Pages can host only the static frontend and cannot run Express or SQLite. Deploy this repository to a Node-capable host (for example Render, Railway, or a VPS) to enable the API and persistent database. Use npm install as the build command and npm start as the start command. Attach persistent storage and set DB_PATH to a path on that storage if the platform uses ephemeral filesystems.
+## API (Node.js hosting only)
+- GET `/api/health` — health check.
+- POST `/api/inquiries` — JSON body: `{"name":"...","email":"...","message":"..."}`.
+- Inquiries are stored in `data.sqlite` (created automatically).
 
 ## 3D model accuracy
 The watch is a procedural visual model inspired by the user-provided product photos, not a manufacturer CAD file. The exploded internal quartz mechanism is explained conceptually; the exact installed caliber and materials have not been independently verified.
